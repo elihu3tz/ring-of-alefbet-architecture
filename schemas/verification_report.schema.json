@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org",
+  "$id": "https://github.com",
+  "title": "VerificationReport",
+  "description": "Audit and consensus verdict produced by the independent Checker Agent.",
+  "type": "object",
+  "required": ["report_id", "problem_id", "consensus_reached", "participating_nodes", "final_verdict", "audit_status"],
+  "properties": {
+    "report_id": { "type": "string", "format": "uuid" },
+    "problem_id": { "type": "string" },
+    "consensus_reached": { "type": "boolean" },
+    "participating_nodes": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 22 },
+    "final_verdict": {
+      "type": "object",
+      "required": ["accepted_value", "agreement_ratio"],
+      "properties": {
+        "accepted_value": { "type": ["string", "number", "null"] },
+        "agreement_ratio": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "audit_status": {
+      "type": "string",
+      "enum": ["VERIFIED_PASS", "DISCREPANCY_REROUTE", "AMBIGUOUS_KEY_FLAGGED"]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org",
+  "$id": "https://github.com",
+  "title": "NodeProposal",
+  "description": "Immutable state proposal committed by an individual Hebrew-letter agent node prior to consensus.",
+  "type": "object",
+  "required": [
+    "proposal_id",
+    "node_letter",
+    "ring_round",
+    "reasoning_trace_hash",
+    "candidate_answer",
+    "tool_verification",
+    "commit_metadata"
+  ],
+  "properties": {
+    "proposal_id": { "type": "string", "format": "uuid" },
+    "node_letter": { "type": "string" },
+    "ring_round": { "type": "integer", "minimum": 1 },
+    "reasoning_trace_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "candidate_answer": {
+      "type": "object",
+      "required": ["expression", "normalized_value", "confidence"],
+      "properties": {
+        "expression": { "type": "string" },
+        "normalized_value": { "type": ["string", "number"] },
+        "units": { "type": ["string", "null"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "tool_verification": {
+      "type": "object",
+      "required": ["python_checked", "lean4_checked"],
+      "properties": {
+        "python_checked": { "type": "boolean" },
+        "lean4_checked": { "type": "boolean" }
+      }
+    },
+    "commit_metadata": {
+      "type": "object",
+      "required": ["local_git_sha", "timestamp_utc"],
+      "properties": {
+        "local_git_sha": { "type": "string" },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "pgp_signature_ref": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "additionalProperties": false
+}

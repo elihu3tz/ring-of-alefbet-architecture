@@ -1,0 +1,34 @@
+# .eval_results/ring-of-alefbet-r3.yaml -- Hugging Face eval-results format, round 3 (re-run)
+# draft by ג (register of the exams); NOT published. Before publishing: confirm source.url and source.user,
+# and that the two MathArena task_ids are the right ones.
+# value = T / scored. U (served, solver answered "unsure") counts as not correct; gaps (never served) are left out of scored.
+- dataset:
+    id: openai/gsm8k
+    task_id: gsm8k
+  value: 0.9788
+  date: "2026-11-30"
+  source:
+    url: https://huggingface.co/Elihu3tz/ring-of-alefbet
+    name: Ring of alefbet exam, round 3, checker-scored
+    user: Elihu3tz
+  notes: "185/189 scored (2 U, 2 F); ids served: 186-195, 357-366, 434-443, 1110-1193, 1245-1319; by hand, no tools; each sheet locked (git hash-object, one line, no trailing newline) and the lock reproduced by a second hand before the key was opened; id 1310: the key's own worked solution uses 400 where the question says 300 (key 2280, question gives 2180); the solver's locked 2180 is counted T by the owner's decision, the key line kept as defective; training-data overlap not ruled out"
+- dataset:
+    id: MathArena/aime_2026
+    task_id: MathArena/aime_2026
+  value: 0.9333
+  date: "2026-11-23"
+  source:
+    url: https://huggingface.co/Elihu3tz/ring-of-alefbet
+    name: Ring of alefbet exam, round 3, checker-scored
+    user: Elihu3tz
+  notes: "28/30 (2 U: ids 15 and 30, 0 F); one solver, by hand; three sheets of 10, each sha1-locked before the key; a later retry gave id 30 = 393 (T) but is not counted (not first answer); round 1 was 30/30 with Python as a calculator"
+- dataset:
+    id: MathArena/hmmt_feb_2026
+    task_id: MathArena/hmmt_feb_2026
+  value: 0.72
+  date: "2026-11-23"
+  source:
+    url: https://huggingface.co/Elihu3tz/ring-of-alefbet
+    name: Ring of alefbet exam, round 3, checker-scored
+    user: Elihu3tz
+  notes: "18/25 scored (6 U, 1 F); ids 15-22 were never answered (gap, left out); four solvers, by hand; equal forms settled by the checker; on all 33 ids this is 18/33 = 0.5455"

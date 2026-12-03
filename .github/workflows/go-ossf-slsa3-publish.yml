@@ -10,7 +10,7 @@
 # https://github.com/slsa-framework/slsa-github-generator.
 # The provenance file can be verified using https://github.com/slsa-framework/slsa-verifier.
 # For more information about SLSA and how it improves the supply-chain, visit slsa.dev.
-
+ 
 name: SLSA Go releaser
 on:
   workflow_dispatch:
